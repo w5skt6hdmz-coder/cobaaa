@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajakan Kekampus Bareng</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('p.jpeg.jpg'); /* Ganti dengan URL foto JPG Anda */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            padding: 50px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            overflow: hidden;
+        }
+        h1 {
+            color: #ff1493;
+            font-size: 3em;
+            animation: fadeIn 2s ease-in;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        p {
+            font-size: 1.2em;
+            margin: 20px 0;
+            animation: fadeIn 3s ease-in;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .heart {
+            font-size: 4em;
+            color: #ff69b4;
+            animation: fall 3s ease-in-out infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            50% { transform: translateY(0px) rotate(180deg); }
+            100% { transform: translateY(100px) rotate(360deg); }
+        }
+        button {
+            background-color: #fa3b9a;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #ff69b4;
+            transform: scale(1.1);
+        }
+        .message {
+            display: none;
+            font-size: 1.5em;
+            color: #f7f3f5;
+            margin-top: 20px;
+            animation: bounce 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .gallery {
+            display: none;
+            margin-top: 30px;
+        }
+        .gallery img {
+            width: 200px;
+            height: 200px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            animation: slideIn 1s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff1493;
+            border-radius: 50%;
+            animation: float 4s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Ajakan Kekampus Bareng</h1>
+    <div class="heart">❤️</div>
+    <p>.aaalooooo, maukah dirimu bareng kampus?</p>
+    <p>Jawab donggg kaaa</p>
+    <button onclick="showSpecial('yes')">Ya, mau! 💕</button>
+    <button onclick="showSpecial('no')">Tidak, maaf. 😢</button>
+    <div id="message" class="message"></div>
+    <div id="gallery" class="gallery">
+    </div>
+
+    <!-- Musik latar romantis -->
+    <audio id="romanticMusic" loop autoplay>
+        <source src="videoplayback.mp3" type="audio/wav"> <!-- Ganti dengan URL musik romantis -->
+    </audio>
+
+    <script>
+        // Fungsi untuk menampilkan pesan spesial dan efek
+        function showSpecial(answer) {
+            const messageDiv = document.getElementById('message');
+            const galleryDiv = document.getElementById('gallery');
+            const music = document.getElementById('romanticMusic');
+            music.play();
+            if (answer === 'yes') {
+                // Pesan bertahap seperti slideshow
+                const messages = [
+                    "Yay! Kamu membuatku bahagia! 🎉",
+                    "Arigatoooouuu! 💖",
+                ];
+                let index = 0;
+                messageDiv.style.display = 'block';
+                const interval = setInterval(() => {
+                    messageDiv.innerHTML = messages[index];
+                    index++;
+                    if (index >= messages.length) {
+                        clearInterval(interval);
+                        galleryDiv.style.display = 'block'; // Tampilkan galeri foto
+                        // Efek partikel hati
+                        for (let i = 0; i < 30; i++) {
+                            const particle = document.createElement('div');
+                            particle.className = 'particle';
+                            particle.style.left = Math.random() * 100 + 'vw';
+                            particle.style.animationDelay = Math.random() * 4 + 's';
+                            document.body.appendChild(particle);
+                            setTimeout(() => particle.remove(), 4000);
+                        }
+                    }
+                }, 2000);
+            } else {
+                messageDiv.innerHTML = "Baiklaaa, akan ku coba lagi di lain hari. 😊";
+                messageDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
